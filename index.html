@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pranav - Web Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site_header">
+    <div class="wrapper_inner">
+      <nav class="site_header_nav">
+        <ul class="flex flex_center nav_links">
+          <li><a href="#hero">HOME</a></li>
+          <li><a href="#about">ABOUT</a></li>
+          <li><a href="#projects">PROJECTS</a></li>
+          <li><a href="#skills">SKILLS</a></li>
+          <li><a href="#contact">CONTACT</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="hero">
+      <div class="wrapper_inner text_center hero_content">
+        <h1 class="h2">Pranav Gowrisankar</h1>
+        <p class="h5">Student at DJ Sanghvi College of Engineering</p>
+        <address>Mumbai, India</address>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="wrapper_inner text_center">
+        <h2>About Me</h2>
+        <p>
+          I am a student aspiring to build a career in full-stack development and
+          machine learning. With the rapid growth of AI, I aim to make my mark in
+          this industry through continuous learning and impactful projects.
+        </p>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="wrapper_inner text_center">
+        <h2>Projects</h2>
+        <ul>
+          <li><strong>Data Analysis in Python:</strong> Cleaned and formatted data
+            using Pandas, with visualizations in Qlik Sense.</li>
+          <li><strong>Fuzzy Search Application:</strong> Built a fuzzy search algorithm using Python and
+            created frontend with HTML, CSS, JS + backend in Flask.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="wrapper_inner text_center">
+        <h2>Skills</h2>
+        <ul class="skills_list">
+          <li>Python</li>
+          <li>Data Analysis (Pandas, Qlik Sense)</li>
+          <li>HTML, CSS, JavaScript</li>
+          <li>Flask, Django, SQL</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="wrapper_inner">
+        <h2 class="text_center">Contact Me</h2>
+        <div class="contact_card">
+          <form id="contactForm" class="contact_form" novalidate>
+            <div class="form_group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" required />
+            </div>
+            <div class="form_group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+            <div class="form_group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" required></textarea>
+            </div>
+            <button type="submit">Send Message</button>
+          </form>
+          <p id="formMessage" class="text_center"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrapper_inner text_center">
+      <p>&copy; 2025 Pranav Gowrisankar</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript for validation -->
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+      const formMessage = document.getElementById("formMessage");
+
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+      if (name === "" || email === "" || message === "") {
+        formMessage.style.color = "red";
+        formMessage.textContent = "Please fill in all fields.";
+        return;
+      }
+
+      if (!email.match(emailPattern)) {
+        formMessage.style.color = "red";
+        formMessage.textContent = "Please enter a valid email address.";
+        return;
+      }
+
+      formMessage.style.color = "green";
+      formMessage.textContent = "✅ Thank you! Your message has been submitted.";
+      document.getElementById("contactForm").reset();
+    });
+  </script>
+</body>
+</html>
